@@ -1,0 +1,21 @@
+# Build output
+target/
+target.tgz
+
+# Editor / IDE
+.idea
+.vscode
+
+# Local tooling / config
+.claude/
+.mcp.json
+.ripgreprc
+.gitmodules
+
+# Shell / environment dotfiles
+.bashrc
+.bash_profile
+.profile
+.zshrc
+.zprofile
+.gitconfig

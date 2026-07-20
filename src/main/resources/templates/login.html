@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | OrderDesk</title>
+    <link rel="stylesheet" th:href="@{/assets/app.css}">
+</head>
+<body class="login-shell">
+<main class="login-layout">
+    <section class="login-visual" aria-label="App overview">
+        <div class="brand-mark">OD</div>
+        <div>
+            <p class="eyebrow">Order Operations</p>
+            <h1>OrderDesk</h1>
+        </div>
+        <div class="signal-grid" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="login-title">
+        <div class="panel-header">
+            <p class="eyebrow">Secure area</p>
+            <h2 id="login-title">Sign in</h2>
+        </div>
+
+        <div class="alert alert-error" th:if="${param.error}">
+            Username or password was not accepted.
+        </div>
+        <div class="alert alert-info" th:if="${param.logout}">
+            Signed out.
+        </div>
+        <div class="alert alert-info" th:if="${param.registered}">
+            Account created.
+        </div>
+
+        <form class="login-form" method="post" th:action="@{/login}">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" autofocus required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+            <button type="submit">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#log-in"></use></svg>
+                <span>Sign in</span>
+            </button>
+        </form>
+
+        <p class="form-footer">
+            <span>New account?</span>
+            <a th:href="@{/register}">Register</a>
+        </p>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Documents | OrderDesk</title>
+    <link rel="stylesheet" th:href="@{/assets/app.css}">
+</head>
+<body class="app-shell">
+<aside th:replace="~{fragments :: sidebar('documents')}"></aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Document Repository</p>
+            <h1>Documents</h1>
+        </div>
+        <div class="account-box">
+            <div>
+                <strong th:text="${username}">alice</strong>
+                <span th:text="${roles}">ROLE_USER</span>
+            </div>
+            <a class="secondary-link" th:href="@{/documents/new}">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#plus"></use></svg>
+                <span>New document</span>
+            </a>
+            <form method="post" th:action="@{/logout}">
+                <button class="secondary-button" type="submit">
+                    <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#log-out"></use></svg>
+                    <span>Sign out</span>
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <article class="data-panel">
+        <div class="section-title">
+            <h2 th:text="${admin} ? 'All documents' : 'My documents'">Documents</h2>
+            <span th:text="${#lists.size(documents)} + ' records'">0 records</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Owner</th>
+                    <th>Title</th>
+                    <th>Class</th>
+                    <th>Tag</th>
+                    <th>Storage</th>
+                    <th>Upload</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="document : ${documents}">
+                    <td th:text="${document.id()}">1</td>
+                    <td th:text="${document.owner()}">alice</td>
+                    <td th:text="${document.title()}">Roadmap</td>
+                    <td><span class="status-pill muted" th:text="${document.classification()}">INTERNAL</span></td>
+                    <td th:text="${document.tag()}">planning</td>
+                    <td th:text="${document.storageName()}">roadmap.txt</td>
+                    <td th:text="${document.uploadName() ?: '-'}">-</td>
+                    <td class="actions-cell">
+                        <a class="table-action icon-button" th:href="@{/documents/{id}/edit(id=${document.id()})}" aria-label="Edit document" title="Edit">
+                            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#pencil"></use></svg>
+                            <span class="label">Edit</span>
+                        </a>
+                        <form method="post" th:action="@{/documents/{id}/delete(id=${document.id()})}">
+                            <button class="danger-button icon-button" type="submit" aria-label="Delete document" title="Delete">
+                                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#trash"></use></svg>
+                                <span class="label">Delete</span>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </article>
+</main>
+</body>
+</html>

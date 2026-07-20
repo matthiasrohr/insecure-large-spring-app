@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar(active)" class="sidebar">
+    <a class="app-brand" th:href="@{/dashboard}" aria-label="Dashboard">
+        <span class="brand-mark brand-mark-small">OD</span>
+        <span>
+            <strong>OrderDesk</strong>
+            <small>Operations</small>
+        </span>
+    </a>
+    <nav class="nav-list" aria-label="Primary">
+        <a th:classappend="${active == 'dashboard'} ? 'active'" th:href="@{/dashboard}">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#layout-dashboard"></use></svg>
+            <span>Dashboard</span>
+        </a>
+        <a th:classappend="${active == 'orders'} ? 'active'" th:href="@{/orders}">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#clipboard-list"></use></svg>
+            <span>Orders</span>
+        </a>
+        <a th:classappend="${active == 'documents'} ? 'active'" th:href="@{/documents}">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#file-text"></use></svg>
+            <span>Documents</span>
+        </a>
+        <a th:classappend="${active == 'landscape'} ? 'active'" th:href="@{/landscape}">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#layout-dashboard"></use></svg>
+            <span>Service landscape</span>
+        </a>
+        <a th:classappend="${active == 'profile'} ? 'active'" th:href="@{/profile}">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#user"></use></svg>
+            <span>Profile</span>
+        </a>
+        <a th:if="${admin}" th:classappend="${active == 'admin-users'} ? 'active'" th:href="@{/admin/users}">
+            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#shield"></use></svg>
+            <span>Admin</span>
+        </a>
+    </nav>
+</aside>
+</body>
+</html>

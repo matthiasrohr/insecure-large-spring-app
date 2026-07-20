@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Order Detail | OrderDesk</title>
+    <link rel="stylesheet" th:href="@{/assets/app.css}">
+</head>
+<body class="app-shell">
+<aside th:replace="~{fragments :: sidebar('orders')}"></aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Order Management</p>
+            <h1 th:text="'Order #' + ${order.id()}">Order #100</h1>
+        </div>
+        <div class="account-box">
+            <div>
+                <strong th:text="${username}">alice</strong>
+                <span th:text="${roles}">ROLE_USER</span>
+            </div>
+            <form method="post" th:action="@{/logout}">
+                <button class="secondary-button" type="submit">
+                    <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#log-out"></use></svg>
+                    <span>Sign out</span>
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <article class="data-panel form-panel">
+        <div class="section-title">
+            <h2 th:text="${order.itemName()}">Laptop docking station</h2>
+            <span th:text="${order.status()}">PAID</span>
+        </div>
+        <dl class="detail-grid">
+            <div>
+                <dt>Total</dt>
+                <dd th:text="${order.totalAmount()}">229.00</dd>
+            </div>
+            <div>
+                <dt>Region</dt>
+                <dd th:text="${order.region()}">eu-central</dd>
+            </div>
+            <div>
+                <dt>Comment</dt>
+                <dd th:text="${order.customerComment()}">Please include notes.</dd>
+            </div>
+            <div>
+                <dt>Attachment</dt>
+                <dd>
+                    <span th:text="${order.attachmentName() ?: '-'}">-</span>
+                    <code th:if="${order.attachmentPath() != null}" th:text="${order.attachmentPath()}">runtime/uploads/orders/100/file.txt</code>
+                </dd>
+            </div>
+        </dl>
+        <div class="panel-actions">
+            <a class="secondary-link" th:href="@{/orders}">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-left"></use></svg>
+                <span>Back</span>
+            </a>
+            <a class="secondary-link" th:href="@{/orders/{id}/edit(id=${order.id()})}">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#pencil"></use></svg>
+                <span>Edit</span>
+            </a>
+        </div>
+    </article>
+</main>
+</body>
+</html>

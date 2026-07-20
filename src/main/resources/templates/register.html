@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register | OrderDesk</title>
+    <link rel="stylesheet" th:href="@{/assets/app.css}">
+</head>
+<body class="login-shell">
+<main class="login-layout">
+    <section class="login-visual register-visual" aria-label="Account overview">
+        <div class="brand-mark">OD</div>
+        <div>
+            <p class="eyebrow">Account Access</p>
+            <h1>Create Account</h1>
+        </div>
+        <div class="signal-grid compact" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="register-title">
+        <div class="panel-header">
+            <p class="eyebrow">Self service</p>
+            <h2 id="register-title">Register</h2>
+        </div>
+
+        <div class="alert alert-error" th:if="${param.error}">
+            Account already exists.
+        </div>
+
+        <form class="login-form" method="post" th:action="@{/register}">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" required>
+
+            <button type="submit">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#plus"></use></svg>
+                <span>Create account</span>
+            </button>
+        </form>
+
+        <p class="form-footer">
+            <span>Already registered?</span>
+            <a th:href="@{/login}">Sign in</a>
+        </p>
+    </section>
+</main>
+</body>
+</html>

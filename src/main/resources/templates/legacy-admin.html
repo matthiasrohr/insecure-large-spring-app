@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Ops Console (v1) — OrderDesk</title>
+    <style>
+        body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #232323; background: #f0f0f0; margin: 0; font-size: 13px; }
+        .bar { background: #2f4858; color: #eaeef1; padding: 10px 16px; }
+        .bar h1 { margin: 0; font-size: 16px; font-weight: bold; }
+        .bar .rev { color: #9fb3c0; font-size: 11px; }
+        .wrap { padding: 16px; }
+        .note { background: #fff8dc; border: 1px solid #e6d98a; color: #6b5b00; padding: 6px 10px; margin: 0 0 14px; font-size: 12px; }
+        table { border-collapse: collapse; background: #ffffff; width: 100%; }
+        th, td { border: 1px solid #cfcfcf; padding: 5px 8px; text-align: left; vertical-align: top; }
+        th { background: #e4e9ec; font-weight: bold; }
+        code { font-family: "Courier New", monospace; font-size: 11px; color: #555; }
+        form { display: inline; margin: 0; }
+        button { font-size: 12px; padding: 2px 8px; margin-right: 4px; cursor: pointer; }
+        .flag-yes { color: #a40000; font-weight: bold; }
+        .foot { color: #888; font-size: 11px; margin-top: 16px; }
+    </style>
+</head>
+<body>
+<div class="bar">
+    <h1>OrderDesk Operations Console</h1>
+    <span class="rev">build 1.3.0-internal · user directory</span>
+</div>
+<div class="wrap">
+    <p class="note">Deprecated internal console. Superseded by the new admin area. Scheduled for removal.</p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Admin</th>
+            <th>Password hash</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.id}">1</td>
+            <td th:text="${user.username}">alice</td>
+            <td th:text="${user.email}">alice@example.com</td>
+            <td th:text="${user.role}">USER</td>
+            <td>
+                <span th:if="${user.admin}" class="flag-yes">yes</span>
+                <span th:unless="${user.admin}">no</span>
+            </td>
+            <td><code th:text="${user.passwordHash}">$2a$...</code></td>
+            <td>
+                <form method="post" th:action="@{/legacy/admin/users/{id}/promote(id=${user.id})}">
+                    <button type="submit">Grant admin</button>
+                </form>
+                <form method="post" th:action="@{/legacy/admin/users/{id}/delete(id=${user.id})}">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="foot">OrderDesk Ops Console 1.3.0 — internal tooling</p>
+</div>
+</body>
+</html>

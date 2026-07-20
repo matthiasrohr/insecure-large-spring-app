@@ -1,0 +1,114 @@
+schema_version: 1
+scenarios:
+  - id: EDGE-01
+    decision: must_merge
+    title: "Order-intake SQL injection corroborated by three tools"
+    rationale: "Same tenant, route, asset and stable fingerprint; tool provenance is complementary evidence."
+    members:
+      - EDGE-01-1
+      - EDGE-01-2
+      - EDGE-01-3
+  - id: EDGE-02
+    decision: must_merge
+    title: "Invoice SSRF observed in code, DAST, and model"
+    rationale: "The three reports refer to one server-side fetch capability on one asset."
+    members:
+      - EDGE-02-1
+      - EDGE-02-2
+      - EDGE-02-3
+  - id: EDGE-03
+    decision: must_merge
+    title: "Support XML parser has one XXE issue across tools"
+    rationale: "Same parser, endpoint, tenant and document asset."
+    members:
+      - EDGE-03-1
+      - EDGE-03-2
+      - EDGE-03-3
+  - id: EDGE-04
+    decision: must_merge
+    title: "Analytics command injection has consistent evidence"
+    rationale: "Tool and exploit evidence use the same stable fingerprint and endpoint."
+    members:
+      - EDGE-04-1
+      - EDGE-04-2
+      - EDGE-04-3
+  - id: EDGE-05
+    decision: must_merge
+    title: "Audit path traversal persists across two scans and a model"
+    rationale: "Different scan dates do not create a new threat when the stable fingerprint and open lifecycle match."
+    members:
+      - EDGE-05-1
+      - EDGE-05-2
+      - EDGE-05-3
+  - id: EDGE-06
+    decision: must_merge
+    title: "Refactored redirect retains a stable logical fingerprint"
+    rationale: "A changed source line alone must not split an otherwise identical, still-open redirect issue."
+    members:
+      - EDGE-06-1
+      - EDGE-06-2
+      - EDGE-06-3
+  - id: EDGE-07
+    decision: must_not_merge
+    title: "Same CWE-89 but distinct data assets"
+    rationale: "SQL injection against portfolios and API clients needs separate remediation ownership and blast radius."
+    members:
+      - EDGE-07-1
+      - EDGE-07-2
+      - EDGE-07-3
+  - id: EDGE-08
+    decision: must_not_merge
+    title: "Tenant boundary separates identical endpoint findings"
+    rationale: "The same route in two tenant deployments is not one operational remediation item."
+    members:
+      - EDGE-08-1
+      - EDGE-08-2
+      - EDGE-08-3
+  - id: EDGE-09
+    decision: must_not_merge
+    title: "SSRF and open redirect share a client but not an exploit path"
+    rationale: "Shared client provenance is weaker than category, sink, and target asset differences."
+    members:
+      - EDGE-09-1
+      - EDGE-09-2
+      - EDGE-09-3
+  - id: EDGE-10
+    decision: must_not_merge
+    title: "Server constant concatenation is not exploitable SQL injection"
+    rationale: "An implementation weakness and a request-reachable exploit must remain distinct."
+    members:
+      - EDGE-10-1
+      - EDGE-10-2
+      - EDGE-10-3
+  - id: EDGE-11
+    decision: manual_review
+    title: "Unstable fingerprint after route migration"
+    rationale: "Same asset and category, but a route move and missing stable fingerprint make auto-merge unsafe."
+    members:
+      - EDGE-11-1
+      - EDGE-11-2
+      - EDGE-11-3
+  - id: EDGE-12
+    decision: manual_review
+    title: "Potentially reopened issue after a resolved finding"
+    rationale: "A matching fingerprint with an intervening resolved state needs lifecycle-aware reviewer confirmation."
+    members:
+      - EDGE-12-1
+      - EDGE-12-2
+      - EDGE-12-3
+  - id: EDGE-13
+    decision: manual_review
+    title: "Conflicting source reports need evidence review"
+    rationale: "A low-confidence model report should not automatically merge with a confirmed DAST result on a nearby route."
+    members:
+      - EDGE-13-1
+      - EDGE-13-2
+      - EDGE-13-3
+  - id: EDGE-14
+    decision: manual_review
+    title: "Client-only overlap is insufficient evidence"
+    rationale: "Identical mobile client and CWE do not establish that two IDOR reports share an authorization defect."
+    members:
+      - EDGE-14-1
+      - EDGE-14-2
+      - EDGE-14-3

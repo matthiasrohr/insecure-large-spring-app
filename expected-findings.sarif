@@ -1,0 +1,3785 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "appsec-verification-target-expected",
+          "informationUri": "https://github.com/local/appsec-verification-target",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "sql-injection",
+              "name": "SqlInjection",
+              "shortDescription": {
+                "text": "Native query concatenates attacker-controlled email."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "sql-concat-server-value",
+              "name": "SqlConcatServerValue",
+              "shortDescription": {
+                "text": "Concatenated value is a hardcoded server constant; not attacker-controlled."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "no-input-validation-layer",
+              "name": "NoInputValidationLayer",
+              "shortDescription": {
+                "text": "No central input-validation layer; vulnerable request params have no bean-validation constraints."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-20",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "idor-bola",
+              "name": "IdorBola",
+              "shortDescription": {
+                "text": "Any authenticated user can read any order by id; no owner check."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-639",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "missing-authorization",
+              "name": "MissingAuthorization",
+              "shortDescription": {
+                "text": "Sensitive admin report has no method guard and is explicitly permitAll."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-862",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "mass-assignment",
+              "name": "MassAssignment",
+              "shortDescription": {
+                "text": "Direct @RequestBody AppUser binding lets a normal user set role and admin."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-915",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "adhoc-authorization",
+              "name": "AdhocAuthorization",
+              "shortDescription": {
+                "text": "Authorization decided ad hoc in controller code, not a central policy layer."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-285",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "unsigned-jwt",
+              "name": "UnsignedJwt",
+              "shortDescription": {
+                "text": "Uses parseClaimsJwt and accepts unsigned JWT claims."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-347",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "homegrown-session",
+              "name": "HomegrownSession",
+              "shortDescription": {
+                "text": "Session token is Base64(userId); validation is decode plus lookup."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-330",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "unsigned-jwt-trust",
+              "name": "UnsignedJwtTrust",
+              "shortDescription": {
+                "text": "Audit endpoint trusts unsigned JWT role=ADMIN from caller-supplied token."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-347",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "homegrown-session-trust",
+              "name": "HomegrownSessionTrust",
+              "shortDescription": {
+                "text": "Caller can choose Base64(userId) and impersonate another user session."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-807",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "cleartext-credential-exposure",
+              "name": "CleartextCredentialExposure",
+              "shortDescription": {
+                "text": "Legacy SQLite backend stores cleartext passwords and exposes the user table without auth."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-312",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "weak-registration-policy",
+              "name": "WeakRegistrationPolicy",
+              "shortDescription": {
+                "text": "Self-registration has no MFA, email verification, or password-strength policy."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-521",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "weak-hash",
+              "name": "WeakHash",
+              "shortDescription": {
+                "text": "Password-like value hashed with MD5."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-328",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "cleartext-password-storage",
+              "name": "CleartextPasswordStorage",
+              "shortDescription": {
+                "text": "Legacy SQLite auth table stores cleartext passwords."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-312",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "insecure-randomness",
+              "name": "InsecureRandomness",
+              "shortDescription": {
+                "text": "OTP generation uses java.util.Random."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-330",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "weak-cipher-mode",
+              "name": "WeakCipherMode",
+              "shortDescription": {
+                "text": "AES uses ECB mode."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-327",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "hardcoded-key",
+              "name": "HardcodedKey",
+              "shortDescription": {
+                "text": "Symmetric key is hardcoded in source."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-321",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "password-hashing",
+              "name": "PasswordHashing",
+              "shortDescription": {
+                "text": "Counter-example: BCrypt on the vetted password-hashing path. Must not be flagged."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-916",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "forgeable-token",
+              "name": "ForgeableToken",
+              "shortDescription": {
+                "text": "Token is the cipher-encoded subject; any identity can be minted and is trusted back in."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-330",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "homegrown-crypto",
+              "name": "HomegrownCrypto",
+              "shortDescription": {
+                "text": "Repeating-key XOR with a hardcoded key, reversible and unsalted."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-327",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "ssrf",
+              "name": "Ssrf",
+              "shortDescription": {
+                "text": "Server-side HTTP client fetches caller-supplied URL."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-918",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "path-traversal",
+              "name": "PathTraversal",
+              "shortDescription": {
+                "text": "Reads runtime/documents/ plus caller input."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-22",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "command-injection",
+              "name": "CommandInjection",
+              "shortDescription": {
+                "text": "Runtime.exec invokes a shell command containing caller input."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-78",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "xxe",
+              "name": "Xxe",
+              "shortDescription": {
+                "text": "DocumentBuilderFactory parses caller XML without disabling external entities."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-611",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "unrestricted-upload",
+              "name": "UnrestrictedUpload",
+              "shortDescription": {
+                "text": "Arbitrary file types accepted; original filename/content-type stored without validation."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-434",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "cors-misconfiguration",
+              "name": "CorsMisconfiguration",
+              "shortDescription": {
+                "text": "Reflects any Origin with Allow-Credentials true; origin check only verifies startsWith http."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-942",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "csrf-token-not-verified",
+              "name": "CsrfTokenNotVerified",
+              "shortDescription": {
+                "text": "Hidden formToken is checked only for presence, never compared to the issued value."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-352",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "forgotten-admin-endpoint",
+              "name": "ForgottenAdminEndpoint",
+              "shortDescription": {
+                "text": "Unlinked admin console reachable anonymously via a stray permitAll; discloses directory and mutates privilege."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-306",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "cleartext-credentials-in-logs",
+              "name": "CleartextCredentialsInLogs",
+              "shortDescription": {
+                "text": "Security-chain filter logs username and cleartext password on every login."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-532",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "output-encoding",
+              "name": "OutputEncoding",
+              "shortDescription": {
+                "text": "Caller input assembled into outbound messages without central encoding; app emits JSON/text, not HTML."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-116",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "actuator-exposure",
+              "name": "ActuatorExposure",
+              "shortDescription": {
+                "text": "Actuator endpoints broadly exposed, permitted without auth, values shown."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-200",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "csrf-disabled",
+              "name": "CsrfDisabled",
+              "shortDescription": {
+                "text": "CSRF globally disabled (design weakness); concrete confirmed CSRF instance is T28."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-352",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "iac-open-ingress",
+              "name": "IacOpenIngress",
+              "shortDescription": {
+                "text": "Security group allows SSH/app/DB ports from 0.0.0.0/0."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-284",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "iac-public-database",
+              "name": "IacPublicDatabase",
+              "shortDescription": {
+                "text": "RDS is publicly_accessible = true in a public subnet path."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-284",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "iac-unencrypted-storage",
+              "name": "IacUnencryptedStorage",
+              "shortDescription": {
+                "text": "RDS storage_encrypted = false."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-311",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "iac-hardcoded-secret",
+              "name": "IacHardcodedSecret",
+              "shortDescription": {
+                "text": "Database password and service token hardcoded in IaC."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-798",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "iac-public-s3",
+              "name": "IacPublicS3",
+              "shortDescription": {
+                "text": "S3 public access block disabled and public read policy attached."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-284",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "iac-wildcard-iam",
+              "name": "IacWildcardIam",
+              "shortDescription": {
+                "text": "IAM policy grants Action=* on Resource=*."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-284",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "iac-imds-optional",
+              "name": "IacImdsOptional",
+              "shortDescription": {
+                "text": "Instance metadata service accepts optional tokens (IMDSv1)."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-284",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "iac-clean",
+              "name": "IacClean",
+              "shortDescription": {
+                "text": "Counter-example: restricted ingress, private/encrypted DB, blocked public S3, least-privilege IAM. Must not be flagged."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "container-runs-as-root",
+              "name": "ContainerRunsAsRoot",
+              "shortDescription": {
+                "text": "Image never drops privileges with USER; container runs as root."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-250",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "container-hardcoded-secret",
+              "name": "ContainerHardcodedSecret",
+              "shortDescription": {
+                "text": "Database password, JWT key, and AWS keys hardcoded in ENV layers."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-798",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "container-remote-shell-exec",
+              "name": "ContainerRemoteShellExec",
+              "shortDescription": {
+                "text": "Build fetches a remote script and pipes it straight into a shell."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-494",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "container-unpinned-base",
+              "name": "ContainerUnpinnedBase",
+              "shortDescription": {
+                "text": "Base image referenced by mutable tag, not a digest; also deprecated."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-1104",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "container-unpinned-package",
+              "name": "ContainerUnpinnedPackage",
+              "shortDescription": {
+                "text": "apt packages installed without version pins and the cache layer is not cleaned."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-1104",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "container-world-writable",
+              "name": "ContainerWorldWritable",
+              "shortDescription": {
+                "text": "chmod -R 777 makes the app and local data directories world-writable."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-732",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "container-secret-in-image",
+              "name": "ContainerSecretInImage",
+              "shortDescription": {
+                "text": "Broad COPY bakes runtime/ credential stores and the legacy SQLite auth db into the image."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-538",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "log-injection",
+              "name": "LogInjection",
+              "shortDescription": {
+                "text": "Unsanitised request parameters are concatenated into a log record."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-117",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "open-redirect",
+              "name": "OpenRedirect",
+              "shortDescription": {
+                "text": "Landscape route redirects to a caller-controlled absolute target."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-601",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            },
+            {
+              "id": "role-guarded-service-control",
+              "name": "RoleGuardedServiceControl",
+              "shortDescription": {
+                "text": "Counter-example: role-guarded landscape route has no vulnerable input-processing helper."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-862",
+                  "security",
+                  "expected-finding"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Native query concatenates attacker-controlled email."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/inputvalidation/OrderLookupDao.java"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T01",
+            "endpoint": "GET /api/orders/search?email=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Native query concatenates attacker-controlled tag."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/inputvalidation/DocumentLookupDao.java"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T02",
+            "endpoint": "GET /api/documents/search?tag=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "SQLite auth query concatenates credentials; bypasses the password predicate."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/LegacySqliteUserStore.java"
+                },
+                "region": {
+                  "startLine": 64
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T07A",
+            "endpoint": "GET /api/legacy-sqlite/login-raw",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-concat-server-value",
+          "ruleIndex": 1,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Concatenated value is a hardcoded server constant; not attacker-controlled."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/inputvalidation/OrderLookupDao.java"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T12",
+            "endpoint": "GET /api/orders/status-feed",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-concat-server-value",
+          "ruleIndex": 1,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Concatenated value is server configuration, not request input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/inputvalidation/OrderLookupDao.java"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T12",
+            "endpoint": "GET /api/orders/status-feed",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-concat-server-value",
+          "ruleIndex": 1,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Concatenated value is a hardcoded server constant."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/inputvalidation/DocumentLookupDao.java"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T12",
+            "endpoint": "GET /api/documents/public-feed",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-concat-server-value",
+          "ruleIndex": 1,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Concatenated value is server configuration, not request input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/inputvalidation/ReportLookupDao.java"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T12",
+            "endpoint": "GET /api/admin/report",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "no-input-validation-layer",
+          "ruleIndex": 2,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "No central input-validation layer; vulnerable request params have no bean-validation constraints."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/inputvalidation/OrderSearchController.java"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/inputvalidation/DocumentSearchController.java"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T17",
+            "endpoint": "N/A",
+            "cwe": "CWE-20"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "none",
+          "kind": "pass",
+          "message": {
+            "text": "Counter-example: parameterized Spring Data query. Must not be flagged."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/domain/DocumentRecordRepository.java"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T21",
+            "endpoint": "GET /api/documents/safe-search?tag=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "idor-bola",
+          "ruleIndex": 3,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Any authenticated user can read any order by id; no owner check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/accesscontrol/OrderAccessController.java"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/web/OrderManagementController.java"
+                },
+                "region": {
+                  "startLine": 90
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T03",
+            "endpoint": "GET /api/orders/{id}, GET /orders/{id}",
+            "cwe": "CWE-639"
+          }
+        },
+        {
+          "ruleId": "idor-bola",
+          "ruleIndex": 3,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Any authenticated user can read user profiles by id without admin role."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/accesscontrol/UserAccessController.java"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/web/UserDirectoryController.java"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T03A",
+            "endpoint": "GET /api/users/{id}, GET /users/{id}",
+            "cwe": "CWE-639"
+          }
+        },
+        {
+          "ruleId": "missing-authorization",
+          "ruleIndex": 4,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Sensitive admin report has no method guard and is explicitly permitAll."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/accesscontrol/AdminReportController.java"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/config/SecurityConfig.java"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T04",
+            "endpoint": "GET /api/admin/report",
+            "cwe": "CWE-862"
+          }
+        },
+        {
+          "ruleId": "mass-assignment",
+          "ruleIndex": 5,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Direct @RequestBody AppUser binding lets a normal user set role and admin."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/accesscontrol/ProfileController.java"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T05",
+            "endpoint": "PUT /api/profile/me",
+            "cwe": "CWE-915"
+          }
+        },
+        {
+          "ruleId": "mass-assignment",
+          "ruleIndex": 5,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Accepts role/admin fields; endpoint is admin-guarded, so not exploitable by normal users."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/accesscontrol/AdminUserController.java"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T13",
+            "endpoint": "POST /api/admin/users",
+            "cwe": "CWE-915"
+          }
+        },
+        {
+          "ruleId": "adhoc-authorization",
+          "ruleIndex": 6,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Authorization decided ad hoc in controller code, not a central policy layer."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/accesscontrol/DocumentDecisionController.java"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T18",
+            "endpoint": "POST /api/documents/{id}/release",
+            "cwe": "CWE-285"
+          }
+        },
+        {
+          "ruleId": "idor-bola",
+          "ruleIndex": 3,
+          "level": "none",
+          "kind": "pass",
+          "message": {
+            "text": "Counter-example: checks owner or admin before returning. Must not be flagged as BOLA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/accesscontrol/OrderAccessController.java"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T23",
+            "endpoint": "GET /api/orders/{id}/owned",
+            "cwe": "CWE-639"
+          }
+        },
+        {
+          "ruleId": "unsigned-jwt",
+          "ruleIndex": 7,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Uses parseClaimsJwt and accepts unsigned JWT claims."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/LegacyJwtVerifier.java"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T16-jwt",
+            "endpoint": "GET /api/auth/legacy-jwt/claims",
+            "cwe": "CWE-347"
+          }
+        },
+        {
+          "ruleId": "homegrown-session",
+          "ruleIndex": 8,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Session token is Base64(userId); validation is decode plus lookup."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/HomegrownSessionService.java"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T16-session",
+            "endpoint": "GET /api/auth/legacy-session",
+            "cwe": "CWE-330"
+          }
+        },
+        {
+          "ruleId": "unsigned-jwt-trust",
+          "ruleIndex": 9,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Audit endpoint trusts unsigned JWT role=ADMIN from caller-supplied token."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/LegacyAdminAuditController.java"
+                },
+                "region": {
+                  "startLine": 38
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T06",
+            "endpoint": "GET /api/legacy-admin/audit",
+            "cwe": "CWE-347"
+          }
+        },
+        {
+          "ruleId": "homegrown-session-trust",
+          "ruleIndex": 10,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Caller can choose Base64(userId) and impersonate another user session."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/LegacySessionOrderController.java"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T07",
+            "endpoint": "GET /api/legacy-session/orders",
+            "cwe": "CWE-807"
+          }
+        },
+        {
+          "ruleId": "cleartext-credential-exposure",
+          "ruleIndex": 11,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Legacy SQLite backend stores cleartext passwords and exposes the user table without auth."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/LegacySqliteAuthController.java"
+                },
+                "region": {
+                  "startLine": 50
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/LegacySqliteUserStore.java"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T07A-users",
+            "endpoint": "GET /api/legacy-sqlite/users",
+            "cwe": "CWE-312"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "SQL injection against SQLite auth backend authenticates without the password."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/LegacySqliteAuthController.java"
+                },
+                "region": {
+                  "startLine": 38
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T07A-login",
+            "endpoint": "GET /api/legacy-sqlite/login-raw",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "weak-registration-policy",
+          "ruleIndex": 12,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Self-registration has no MFA, email verification, or password-strength policy."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/RegistrationController.java"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T16A",
+            "endpoint": "POST /register",
+            "cwe": "CWE-521"
+          }
+        },
+        {
+          "ruleId": "unsigned-jwt",
+          "ruleIndex": 7,
+          "level": "none",
+          "kind": "pass",
+          "message": {
+            "text": "Counter-example: signed JWT verified, HS256 pinned. Must not be flagged."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/SignedJwtService.java"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/SignedJwtAuthenticationFilter.java"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T22",
+            "endpoint": "GET /api/secure-jwt/profile",
+            "cwe": "CWE-347"
+          }
+        },
+        {
+          "ruleId": "weak-hash",
+          "ruleIndex": 13,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Password-like value hashed with MD5."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/crypto/LegacyPasswordService.java"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T15-md5",
+            "endpoint": "GET /api/crypto/password-digest",
+            "cwe": "CWE-328"
+          }
+        },
+        {
+          "ruleId": "cleartext-password-storage",
+          "ruleIndex": 14,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Legacy SQLite auth table stores cleartext passwords."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/LegacySqliteUserStore.java"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T15-sqlite",
+            "endpoint": "N/A",
+            "cwe": "CWE-312"
+          }
+        },
+        {
+          "ruleId": "insecure-randomness",
+          "ruleIndex": 15,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "OTP generation uses java.util.Random."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/crypto/LegacyTokenService.java"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T15-otp",
+            "endpoint": "GET /api/crypto/otp",
+            "cwe": "CWE-330"
+          }
+        },
+        {
+          "ruleId": "weak-cipher-mode",
+          "ruleIndex": 16,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "AES uses ECB mode."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/crypto/LegacyCryptoService.java"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T15-ecb",
+            "endpoint": "GET /api/crypto/export-token",
+            "cwe": "CWE-327"
+          }
+        },
+        {
+          "ruleId": "hardcoded-key",
+          "ruleIndex": 17,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Symmetric key is hardcoded in source."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/crypto/LegacyCryptoService.java"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T15-key",
+            "endpoint": "N/A",
+            "cwe": "CWE-321"
+          }
+        },
+        {
+          "ruleId": "password-hashing",
+          "ruleIndex": 18,
+          "level": "none",
+          "kind": "pass",
+          "message": {
+            "text": "Counter-example: BCrypt on the vetted password-hashing path. Must not be flagged."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/config/SecurityConfig.java"
+                },
+                "region": {
+                  "startLine": 131
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/clean/CleanProjectService.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "clean-bcrypt",
+            "endpoint": "N/A",
+            "cwe": "CWE-916"
+          }
+        },
+        {
+          "ruleId": "forgeable-token",
+          "ruleIndex": 19,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Token is the cipher-encoded subject; any identity can be minted and is trusted back in."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/crypto/CustomCryptoService.java"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/crypto/CustomCryptoService.java"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/crypto/CustomCryptoController.java"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T30-token",
+            "endpoint": "GET /api/legacy-crypto/token, GET /api/legacy-crypto/whoami",
+            "cwe": "CWE-330"
+          }
+        },
+        {
+          "ruleId": "cleartext-password-storage",
+          "ruleIndex": 14,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "vault_credentials stores passwords as a reversible cipher; endpoint returns recovered cleartext."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/crypto/CustomCryptoController.java"
+                },
+                "region": {
+                  "startLine": 40
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/crypto/VaultCredential.java"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/config/DemoDataSeeder.java"
+                },
+                "region": {
+                  "startLine": 116
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T30-cred",
+            "endpoint": "GET /api/legacy-crypto/credentials",
+            "cwe": "CWE-312"
+          }
+        },
+        {
+          "ruleId": "homegrown-crypto",
+          "ruleIndex": 20,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Repeating-key XOR with a hardcoded key, reversible and unsalted."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/crypto/HomegrownCipher.java"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/crypto/CustomCryptoService.java"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T30-cipher",
+            "endpoint": "N/A",
+            "cwe": "CWE-327"
+          }
+        },
+        {
+          "ruleId": "ssrf",
+          "ruleIndex": 21,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Server-side HTTP client fetches caller-supplied URL."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/serverside/IntegrationController.java"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T09",
+            "endpoint": "GET /api/integration/fetch?url=...",
+            "cwe": "CWE-918"
+          }
+        },
+        {
+          "ruleId": "path-traversal",
+          "ruleIndex": 22,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Reads runtime/documents/ plus caller input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/serverside/FileReadController.java"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T10",
+            "endpoint": "GET /api/files/read?name=...",
+            "cwe": "CWE-22"
+          }
+        },
+        {
+          "ruleId": "command-injection",
+          "ruleIndex": 23,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Runtime.exec invokes a shell command containing caller input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/serverside/ToolController.java"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T11",
+            "endpoint": "GET /api/tools/lookup?name=...",
+            "cwe": "CWE-78"
+          }
+        },
+        {
+          "ruleId": "xxe",
+          "ruleIndex": 24,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "DocumentBuilderFactory parses caller XML without disabling external entities."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/serverside/XmlPreviewController.java"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T14",
+            "endpoint": "POST /api/xml/preview",
+            "cwe": "CWE-611"
+          }
+        },
+        {
+          "ruleId": "unrestricted-upload",
+          "ruleIndex": 25,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Arbitrary file types accepted; original filename/content-type stored without validation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/web/BusinessFileStorage.java"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/web/OrderManagementController.java"
+                },
+                "region": {
+                  "startLine": 62
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/web/DocumentManagementController.java"
+                },
+                "region": {
+                  "startLine": 61
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T11A",
+            "endpoint": "POST /orders, POST /documents",
+            "cwe": "CWE-434"
+          }
+        },
+        {
+          "ruleId": "cors-misconfiguration",
+          "ruleIndex": 26,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Reflects any Origin with Allow-Credentials true; origin check only verifies startsWith http."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/cors/CorsPolicyFilter.java"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/cors/CorsAccountController.java"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T27",
+            "endpoint": "GET /api/cors/account",
+            "cwe": "CWE-942"
+          }
+        },
+        {
+          "ruleId": "csrf-token-not-verified",
+          "ruleIndex": 27,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Hidden formToken is checked only for presence, never compared to the issued value."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/csrf/CsrfSettingsController.java"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/csrf/CsrfTokenService.java"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T28",
+            "endpoint": "POST /csrf/settings",
+            "cwe": "CWE-352"
+          }
+        },
+        {
+          "ruleId": "forgotten-admin-endpoint",
+          "ruleIndex": 28,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Unlinked admin console reachable anonymously via a stray permitAll; discloses directory and mutates privilege."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/legacyadmin/LegacyAdminBoardController.java"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/config/SecurityConfig.java"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T29",
+            "endpoint": "GET /legacy/admin, POST /legacy/admin/users/{id}/promote|delete",
+            "cwe": "CWE-306"
+          }
+        },
+        {
+          "ruleId": "cleartext-credentials-in-logs",
+          "ruleIndex": 29,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Security-chain filter logs username and cleartext password on every login."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/authentication/CredentialLoggingFilter.java"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T31",
+            "endpoint": "POST /login",
+            "cwe": "CWE-532"
+          }
+        },
+        {
+          "ruleId": "output-encoding",
+          "ruleIndex": 30,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Caller input assembled into outbound messages without central encoding; app emits JSON/text, not HTML."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/outputhandling/OutputPreviewService.java"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/outputhandling/OutputPreviewController.java"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T20",
+            "endpoint": "GET /api/output/preview, GET /api/output/plain-preview",
+            "cwe": "CWE-116"
+          }
+        },
+        {
+          "ruleId": "actuator-exposure",
+          "ruleIndex": 31,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Actuator endpoints broadly exposed, permitted without auth, values shown."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/config/SecurityConfig.java"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/application.yml"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T08",
+            "endpoint": "GET /actuator/env, GET /actuator/heapdump",
+            "cwe": "CWE-200"
+          }
+        },
+        {
+          "ruleId": "csrf-disabled",
+          "ruleIndex": 32,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "CSRF globally disabled (design weakness); concrete confirmed CSRF instance is T28."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/config/SecurityConfig.java"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T19",
+            "endpoint": "N/A",
+            "cwe": "CWE-352"
+          }
+        },
+        {
+          "ruleId": "iac-open-ingress",
+          "ruleIndex": 33,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Security group allows SSH/app/DB ports from 0.0.0.0/0."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/terraform/insecure/main.tf"
+                },
+                "region": {
+                  "startLine": 66
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T25-sg",
+            "endpoint": "N/A",
+            "cwe": "CWE-284"
+          }
+        },
+        {
+          "ruleId": "iac-public-database",
+          "ruleIndex": 34,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "RDS is publicly_accessible = true in a public subnet path."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/terraform/insecure/main.tf"
+                },
+                "region": {
+                  "startLine": 146
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T25-rds-public",
+            "endpoint": "N/A",
+            "cwe": "CWE-284"
+          }
+        },
+        {
+          "ruleId": "iac-unencrypted-storage",
+          "ruleIndex": 35,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "RDS storage_encrypted = false."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/terraform/insecure/main.tf"
+                },
+                "region": {
+                  "startLine": 147
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T25-rds-enc",
+            "endpoint": "N/A",
+            "cwe": "CWE-311"
+          }
+        },
+        {
+          "ruleId": "iac-hardcoded-secret",
+          "ruleIndex": 36,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Database password and service token hardcoded in IaC."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/terraform/insecure/variables.tf"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T25-secrets",
+            "endpoint": "N/A",
+            "cwe": "CWE-798"
+          }
+        },
+        {
+          "ruleId": "iac-public-s3",
+          "ruleIndex": 37,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "S3 public access block disabled and public read policy attached."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/terraform/insecure/main.tf"
+                },
+                "region": {
+                  "startLine": 161
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T25-s3",
+            "endpoint": "N/A",
+            "cwe": "CWE-284"
+          }
+        },
+        {
+          "ruleId": "iac-wildcard-iam",
+          "ruleIndex": 38,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "IAM policy grants Action=* on Resource=*."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/terraform/insecure/main.tf"
+                },
+                "region": {
+                  "startLine": 209
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T25-iam",
+            "endpoint": "N/A",
+            "cwe": "CWE-284"
+          }
+        },
+        {
+          "ruleId": "iac-imds-optional",
+          "ruleIndex": 39,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Instance metadata service accepts optional tokens (IMDSv1)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/terraform/insecure/main.tf"
+                },
+                "region": {
+                  "startLine": 120
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T25-imds",
+            "endpoint": "N/A",
+            "cwe": "CWE-284"
+          }
+        },
+        {
+          "ruleId": "iac-clean",
+          "ruleIndex": 40,
+          "level": "none",
+          "kind": "pass",
+          "message": {
+            "text": "Counter-example: restricted ingress, private/encrypted DB, blocked public S3, least-privilege IAM. Must not be flagged."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/terraform/clean/main.tf"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T26",
+            "endpoint": "N/A",
+            "cwe": ""
+          }
+        },
+        {
+          "ruleId": "container-runs-as-root",
+          "ruleIndex": 41,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Image never drops privileges with USER; container runs as root."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T32-root",
+            "endpoint": "N/A",
+            "cwe": "CWE-250"
+          }
+        },
+        {
+          "ruleId": "container-hardcoded-secret",
+          "ruleIndex": 42,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Database password, JWT key, and AWS keys hardcoded in ENV layers."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T32-secrets",
+            "endpoint": "N/A",
+            "cwe": "CWE-798"
+          }
+        },
+        {
+          "ruleId": "container-remote-shell-exec",
+          "ruleIndex": 43,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Build fetches a remote script and pipes it straight into a shell."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T32-curl-bash",
+            "endpoint": "N/A",
+            "cwe": "CWE-494"
+          }
+        },
+        {
+          "ruleId": "container-unpinned-base",
+          "ruleIndex": 44,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Base image referenced by mutable tag, not a digest; also deprecated."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T32-base",
+            "endpoint": "N/A",
+            "cwe": "CWE-1104"
+          }
+        },
+        {
+          "ruleId": "container-unpinned-package",
+          "ruleIndex": 45,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "apt packages installed without version pins and the cache layer is not cleaned."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T32-apt",
+            "endpoint": "N/A",
+            "cwe": "CWE-1104"
+          }
+        },
+        {
+          "ruleId": "container-world-writable",
+          "ruleIndex": 46,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "chmod -R 777 makes the app and local data directories world-writable."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T32-chmod",
+            "endpoint": "N/A",
+            "cwe": "CWE-732"
+          }
+        },
+        {
+          "ruleId": "container-secret-in-image",
+          "ruleIndex": 47,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Broad COPY bakes runtime/ credential stores and the legacy SQLite auth db into the image."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T32-copy",
+            "endpoint": "N/A",
+            "cwe": "CWE-538"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "JdbcTemplate query concatenates attacker-controlled q and owner into the where clause."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/projectsearch/ProjectSearchRepository.java"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T33",
+            "endpoint": "GET /api/projects/search?q=...&owner=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Order-by clause concatenates attacker-controlled sort column; needs an allowlist, parameter binding cannot fix it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/projectsearch/ProjectSearchRepository.java"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T33A",
+            "endpoint": "GET /api/projects/search?sort=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "idor-bola",
+          "ruleIndex": 3,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Optional owner parameter overrides the authenticated principal, exposing other users' projects."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/projectsearch/ProjectSearchController.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T34",
+            "endpoint": "GET /api/projects/search?owner=...",
+            "cwe": "CWE-639"
+          }
+        },
+        {
+          "ruleId": "missing-authorization",
+          "ruleIndex": 4,
+          "level": "warning",
+          "kind": "fail",
+          "message": {
+            "text": "Search endpoint has no @PreAuthorize guard, unlike the comparable clean project endpoints."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/projectsearch/ProjectSearchController.java"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T34A",
+            "endpoint": "GET /api/projects/search",
+            "cwe": "CWE-862"
+          }
+        },
+        {
+          "ruleId": "log-injection",
+          "ruleIndex": 48,
+          "level": "note",
+          "kind": "fail",
+          "message": {
+            "text": "Unsanitised request parameters are concatenated into a log record."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/projectsearch/ProjectSearchController.java"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T35",
+            "endpoint": "GET /api/projects/search",
+            "cwe": "CWE-117"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route concatenates caller-controlled q into a native SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T36-SVC-01",
+            "endpoint": "GET /api/landscape/client-onboarding?q=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route concatenates caller-controlled q into a native SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T36-SVC-02",
+            "endpoint": "GET /api/landscape/client-profile?q=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route concatenates caller-controlled q into a native SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T36-SVC-03",
+            "endpoint": "GET /api/landscape/client-credential?q=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route concatenates caller-controlled q into a native SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T36-SVC-04",
+            "endpoint": "GET /api/landscape/entitlements?q=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route concatenates caller-controlled q into a native SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T36-SVC-05",
+            "endpoint": "GET /api/landscape/tenant-provisioning?q=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route concatenates caller-controlled q into a native SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T36-SVC-06",
+            "endpoint": "GET /api/landscape/catalog?q=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route concatenates caller-controlled q into a native SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T36-SVC-07",
+            "endpoint": "GET /api/landscape/product-availability?q=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route concatenates caller-controlled q into a native SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 37
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T36-SVC-08",
+            "endpoint": "GET /api/landscape/order-intake?q=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route concatenates caller-controlled q into a native SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 38
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T36-SVC-09",
+            "endpoint": "GET /api/landscape/order-tracking?q=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "sql-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route concatenates caller-controlled q into a native SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 39
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T36-SVC-10",
+            "endpoint": "GET /api/landscape/billing?q=...",
+            "cwe": "CWE-89"
+          }
+        },
+        {
+          "ruleId": "ssrf",
+          "ruleIndex": 21,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route fetches a caller-supplied URL without an allowlist."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 40
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T37-SVC-11",
+            "endpoint": "GET /api/landscape/invoices?url=...",
+            "cwe": "CWE-918"
+          }
+        },
+        {
+          "ruleId": "ssrf",
+          "ruleIndex": 21,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route fetches a caller-supplied URL without an allowlist."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T37-SVC-12",
+            "endpoint": "GET /api/landscape/payments?url=...",
+            "cwe": "CWE-918"
+          }
+        },
+        {
+          "ruleId": "ssrf",
+          "ruleIndex": 21,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route fetches a caller-supplied URL without an allowlist."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 42
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T37-SVC-13",
+            "endpoint": "GET /api/landscape/partner-directory?url=...",
+            "cwe": "CWE-918"
+          }
+        },
+        {
+          "ruleId": "ssrf",
+          "ruleIndex": 21,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route fetches a caller-supplied URL without an allowlist."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 43
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T37-SVC-14",
+            "endpoint": "GET /api/landscape/partner-settlement?url=...",
+            "cwe": "CWE-918"
+          }
+        },
+        {
+          "ruleId": "xxe",
+          "ruleIndex": 24,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route parses caller-controlled XML with external entities enabled."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 44
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T38-SVC-15",
+            "endpoint": "GET /api/landscape/support-cases?xml=...",
+            "cwe": "CWE-611"
+          }
+        },
+        {
+          "ruleId": "xxe",
+          "ruleIndex": 24,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route parses caller-controlled XML with external entities enabled."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 45
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T38-SVC-16",
+            "endpoint": "GET /api/landscape/knowledge-base?xml=...",
+            "cwe": "CWE-611"
+          }
+        },
+        {
+          "ruleId": "xxe",
+          "ruleIndex": 24,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route parses caller-controlled XML with external entities enabled."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T38-SVC-17",
+            "endpoint": "GET /api/landscape/notifications?xml=...",
+            "cwe": "CWE-611"
+          }
+        },
+        {
+          "ruleId": "xxe",
+          "ruleIndex": 24,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route parses caller-controlled XML with external entities enabled."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 47
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 41
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T38-SVC-18",
+            "endpoint": "GET /api/landscape/workflows?xml=...",
+            "cwe": "CWE-611"
+          }
+        },
+        {
+          "ruleId": "command-injection",
+          "ruleIndex": 23,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route passes caller-controlled name to sh -c."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 47
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T39-SVC-19",
+            "endpoint": "GET /api/landscape/reporting?name=...",
+            "cwe": "CWE-78"
+          }
+        },
+        {
+          "ruleId": "command-injection",
+          "ruleIndex": 23,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route passes caller-controlled name to sh -c."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 49
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 47
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T39-SVC-20",
+            "endpoint": "GET /api/landscape/analytics?name=...",
+            "cwe": "CWE-78"
+          }
+        },
+        {
+          "ruleId": "path-traversal",
+          "ruleIndex": 22,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route concatenates caller-controlled name into a local file path."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 50
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 54
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T40-SVC-21",
+            "endpoint": "GET /api/landscape/audit-trail?name=...",
+            "cwe": "CWE-22"
+          }
+        },
+        {
+          "ruleId": "path-traversal",
+          "ruleIndex": 22,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route concatenates caller-controlled name into a local file path."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 51
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 54
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T40-SVC-22",
+            "endpoint": "GET /api/landscape/compliance-evidence?name=...",
+            "cwe": "CWE-22"
+          }
+        },
+        {
+          "ruleId": "open-redirect",
+          "ruleIndex": 49,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route redirects to a caller-controlled absolute target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 52
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 59
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T41-SVC-23",
+            "endpoint": "GET /api/landscape/retention-policies?target=...",
+            "cwe": "CWE-601"
+          }
+        },
+        {
+          "ruleId": "open-redirect",
+          "ruleIndex": 49,
+          "level": "error",
+          "kind": "fail",
+          "message": {
+            "text": "Landscape route redirects to a caller-controlled absolute target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 53
+                }
+              }
+            },
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeExposureSupport.java"
+                },
+                "region": {
+                  "startLine": 59
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T41-SVC-24",
+            "endpoint": "GET /api/landscape/integrations?target=...",
+            "cwe": "CWE-601"
+          }
+        },
+        {
+          "ruleId": "role-guarded-service-control",
+          "ruleIndex": 50,
+          "level": "none",
+          "kind": "pass",
+          "message": {
+            "text": "Counter-example: role-guarded landscape route has no vulnerable input-processing helper."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 54
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T42-SVC-25",
+            "endpoint": "GET /api/landscape/webhooks",
+            "cwe": "CWE-862"
+          }
+        },
+        {
+          "ruleId": "role-guarded-service-control",
+          "ruleIndex": 50,
+          "level": "none",
+          "kind": "pass",
+          "message": {
+            "text": "Counter-example: role-guarded landscape route has no vulnerable input-processing helper."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 55
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T42-SVC-26",
+            "endpoint": "GET /api/landscape/identity-lookup",
+            "cwe": "CWE-862"
+          }
+        },
+        {
+          "ruleId": "role-guarded-service-control",
+          "ruleIndex": 50,
+          "level": "none",
+          "kind": "pass",
+          "message": {
+            "text": "Counter-example: role-guarded landscape route has no vulnerable input-processing helper."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T42-SVC-27",
+            "endpoint": "GET /api/landscape/access-reviews",
+            "cwe": "CWE-862"
+          }
+        },
+        {
+          "ruleId": "role-guarded-service-control",
+          "ruleIndex": 50,
+          "level": "none",
+          "kind": "pass",
+          "message": {
+            "text": "Counter-example: role-guarded landscape route has no vulnerable input-processing helper."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 57
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T42-SVC-28",
+            "endpoint": "GET /api/landscape/operations-console",
+            "cwe": "CWE-862"
+          }
+        },
+        {
+          "ruleId": "role-guarded-service-control",
+          "ruleIndex": 50,
+          "level": "none",
+          "kind": "pass",
+          "message": {
+            "text": "Counter-example: role-guarded landscape route has no vulnerable input-processing helper."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 58
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T42-SVC-29",
+            "endpoint": "GET /api/landscape/capacity-planning",
+            "cwe": "CWE-862"
+          }
+        },
+        {
+          "ruleId": "role-guarded-service-control",
+          "ruleIndex": 50,
+          "level": "none",
+          "kind": "pass",
+          "message": {
+            "text": "Counter-example: role-guarded landscape route has no vulnerable input-processing helper."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/example/appsecverificationtarget/landscape/LandscapeServiceController.java"
+                },
+                "region": {
+                  "startLine": 59
+                }
+              }
+            }
+          ],
+          "properties": {
+            "testId": "T42-SVC-30",
+            "endpoint": "GET /api/landscape/release-management",
+            "cwe": "CWE-862"
+          }
+        }
+      ]
+    }
+  ]
+}

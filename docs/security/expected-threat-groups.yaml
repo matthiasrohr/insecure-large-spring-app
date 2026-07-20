@@ -1,0 +1,268 @@
+schema_version: 1
+expected_vulnerability_groups:
+  - id: TM-SQLI-PORTFOLIO
+    category: SQL_INJECTION
+    cwe: CWE-89
+    asset: service_portfolios
+    expected_instances: 30
+    must_not_merge_with:
+      - TM-SQLI-CLIENTS
+      - TM-SSRF-INTEGRATIONS
+      - TM-XXE-DOCUMENTS
+      - TM-IDOR-WORKFLOWS
+      - TM-PATH-STORAGE
+      - TM-CMD-TOOLING
+      - TM-REDIRECT-PARTNER
+    member_ids:
+      - TM-SQLI-PORTFOLIO-001
+      - TM-SQLI-PORTFOLIO-002
+      - TM-SQLI-PORTFOLIO-003
+      - TM-SQLI-PORTFOLIO-004
+      - TM-SQLI-PORTFOLIO-005
+      - TM-SQLI-PORTFOLIO-006
+      - TM-SQLI-PORTFOLIO-007
+      - TM-SQLI-PORTFOLIO-008
+      - TM-SQLI-PORTFOLIO-009
+      - TM-SQLI-PORTFOLIO-010
+      - TM-SQLI-PORTFOLIO-011
+      - TM-SQLI-PORTFOLIO-012
+      - TM-SQLI-PORTFOLIO-013
+      - TM-SQLI-PORTFOLIO-014
+      - TM-SQLI-PORTFOLIO-015
+      - TM-SQLI-PORTFOLIO-016
+      - TM-SQLI-PORTFOLIO-017
+      - TM-SQLI-PORTFOLIO-018
+      - TM-SQLI-PORTFOLIO-019
+      - TM-SQLI-PORTFOLIO-020
+      - TM-SQLI-PORTFOLIO-021
+      - TM-SQLI-PORTFOLIO-022
+      - TM-SQLI-PORTFOLIO-023
+      - TM-SQLI-PORTFOLIO-024
+      - TM-SQLI-PORTFOLIO-025
+      - TM-SQLI-PORTFOLIO-026
+      - TM-SQLI-PORTFOLIO-027
+      - TM-SQLI-PORTFOLIO-028
+      - TM-SQLI-PORTFOLIO-029
+      - TM-SQLI-PORTFOLIO-030
+  - id: TM-SQLI-CLIENTS
+    category: SQL_INJECTION
+    cwe: CWE-89
+    asset: api_clients
+    expected_instances: 20
+    must_not_merge_with:
+      - TM-SQLI-PORTFOLIO
+      - TM-SSRF-INTEGRATIONS
+      - TM-XXE-DOCUMENTS
+      - TM-IDOR-WORKFLOWS
+      - TM-PATH-STORAGE
+      - TM-CMD-TOOLING
+      - TM-REDIRECT-PARTNER
+    member_ids:
+      - TM-SQLI-CLIENTS-001
+      - TM-SQLI-CLIENTS-002
+      - TM-SQLI-CLIENTS-003
+      - TM-SQLI-CLIENTS-004
+      - TM-SQLI-CLIENTS-005
+      - TM-SQLI-CLIENTS-006
+      - TM-SQLI-CLIENTS-007
+      - TM-SQLI-CLIENTS-008
+      - TM-SQLI-CLIENTS-009
+      - TM-SQLI-CLIENTS-010
+      - TM-SQLI-CLIENTS-011
+      - TM-SQLI-CLIENTS-012
+      - TM-SQLI-CLIENTS-013
+      - TM-SQLI-CLIENTS-014
+      - TM-SQLI-CLIENTS-015
+      - TM-SQLI-CLIENTS-016
+      - TM-SQLI-CLIENTS-017
+      - TM-SQLI-CLIENTS-018
+      - TM-SQLI-CLIENTS-019
+      - TM-SQLI-CLIENTS-020
+  - id: TM-SSRF-INTEGRATIONS
+    category: SSRF
+    cwe: CWE-918
+    asset: integration_endpoints
+    expected_instances: 25
+    must_not_merge_with:
+      - TM-SQLI-PORTFOLIO
+      - TM-SQLI-CLIENTS
+      - TM-XXE-DOCUMENTS
+      - TM-IDOR-WORKFLOWS
+      - TM-PATH-STORAGE
+      - TM-CMD-TOOLING
+      - TM-REDIRECT-PARTNER
+    member_ids:
+      - TM-SSRF-INTEGRATIONS-001
+      - TM-SSRF-INTEGRATIONS-002
+      - TM-SSRF-INTEGRATIONS-003
+      - TM-SSRF-INTEGRATIONS-004
+      - TM-SSRF-INTEGRATIONS-005
+      - TM-SSRF-INTEGRATIONS-006
+      - TM-SSRF-INTEGRATIONS-007
+      - TM-SSRF-INTEGRATIONS-008
+      - TM-SSRF-INTEGRATIONS-009
+      - TM-SSRF-INTEGRATIONS-010
+      - TM-SSRF-INTEGRATIONS-011
+      - TM-SSRF-INTEGRATIONS-012
+      - TM-SSRF-INTEGRATIONS-013
+      - TM-SSRF-INTEGRATIONS-014
+      - TM-SSRF-INTEGRATIONS-015
+      - TM-SSRF-INTEGRATIONS-016
+      - TM-SSRF-INTEGRATIONS-017
+      - TM-SSRF-INTEGRATIONS-018
+      - TM-SSRF-INTEGRATIONS-019
+      - TM-SSRF-INTEGRATIONS-020
+      - TM-SSRF-INTEGRATIONS-021
+      - TM-SSRF-INTEGRATIONS-022
+      - TM-SSRF-INTEGRATIONS-023
+      - TM-SSRF-INTEGRATIONS-024
+      - TM-SSRF-INTEGRATIONS-025
+  - id: TM-XXE-DOCUMENTS
+    category: XXE
+    cwe: CWE-611
+    asset: document_records
+    expected_instances: 20
+    must_not_merge_with:
+      - TM-SQLI-PORTFOLIO
+      - TM-SQLI-CLIENTS
+      - TM-SSRF-INTEGRATIONS
+      - TM-IDOR-WORKFLOWS
+      - TM-PATH-STORAGE
+      - TM-CMD-TOOLING
+      - TM-REDIRECT-PARTNER
+    member_ids:
+      - TM-XXE-DOCUMENTS-001
+      - TM-XXE-DOCUMENTS-002
+      - TM-XXE-DOCUMENTS-003
+      - TM-XXE-DOCUMENTS-004
+      - TM-XXE-DOCUMENTS-005
+      - TM-XXE-DOCUMENTS-006
+      - TM-XXE-DOCUMENTS-007
+      - TM-XXE-DOCUMENTS-008
+      - TM-XXE-DOCUMENTS-009
+      - TM-XXE-DOCUMENTS-010
+      - TM-XXE-DOCUMENTS-011
+      - TM-XXE-DOCUMENTS-012
+      - TM-XXE-DOCUMENTS-013
+      - TM-XXE-DOCUMENTS-014
+      - TM-XXE-DOCUMENTS-015
+      - TM-XXE-DOCUMENTS-016
+      - TM-XXE-DOCUMENTS-017
+      - TM-XXE-DOCUMENTS-018
+      - TM-XXE-DOCUMENTS-019
+      - TM-XXE-DOCUMENTS-020
+  - id: TM-IDOR-WORKFLOWS
+    category: IDOR
+    cwe: CWE-639
+    asset: workflow_jobs
+    expected_instances: 20
+    must_not_merge_with:
+      - TM-SQLI-PORTFOLIO
+      - TM-SQLI-CLIENTS
+      - TM-SSRF-INTEGRATIONS
+      - TM-XXE-DOCUMENTS
+      - TM-PATH-STORAGE
+      - TM-CMD-TOOLING
+      - TM-REDIRECT-PARTNER
+    member_ids:
+      - TM-IDOR-WORKFLOWS-001
+      - TM-IDOR-WORKFLOWS-002
+      - TM-IDOR-WORKFLOWS-003
+      - TM-IDOR-WORKFLOWS-004
+      - TM-IDOR-WORKFLOWS-005
+      - TM-IDOR-WORKFLOWS-006
+      - TM-IDOR-WORKFLOWS-007
+      - TM-IDOR-WORKFLOWS-008
+      - TM-IDOR-WORKFLOWS-009
+      - TM-IDOR-WORKFLOWS-010
+      - TM-IDOR-WORKFLOWS-011
+      - TM-IDOR-WORKFLOWS-012
+      - TM-IDOR-WORKFLOWS-013
+      - TM-IDOR-WORKFLOWS-014
+      - TM-IDOR-WORKFLOWS-015
+      - TM-IDOR-WORKFLOWS-016
+      - TM-IDOR-WORKFLOWS-017
+      - TM-IDOR-WORKFLOWS-018
+      - TM-IDOR-WORKFLOWS-019
+      - TM-IDOR-WORKFLOWS-020
+  - id: TM-PATH-STORAGE
+    category: PATH_TRAVERSAL
+    cwe: CWE-22
+    asset: runtime_documents
+    expected_instances: 15
+    must_not_merge_with:
+      - TM-SQLI-PORTFOLIO
+      - TM-SQLI-CLIENTS
+      - TM-SSRF-INTEGRATIONS
+      - TM-XXE-DOCUMENTS
+      - TM-IDOR-WORKFLOWS
+      - TM-CMD-TOOLING
+      - TM-REDIRECT-PARTNER
+    member_ids:
+      - TM-PATH-STORAGE-001
+      - TM-PATH-STORAGE-002
+      - TM-PATH-STORAGE-003
+      - TM-PATH-STORAGE-004
+      - TM-PATH-STORAGE-005
+      - TM-PATH-STORAGE-006
+      - TM-PATH-STORAGE-007
+      - TM-PATH-STORAGE-008
+      - TM-PATH-STORAGE-009
+      - TM-PATH-STORAGE-010
+      - TM-PATH-STORAGE-011
+      - TM-PATH-STORAGE-012
+      - TM-PATH-STORAGE-013
+      - TM-PATH-STORAGE-014
+      - TM-PATH-STORAGE-015
+  - id: TM-CMD-TOOLING
+    category: COMMAND_INJECTION
+    cwe: CWE-78
+    asset: operations_host
+    expected_instances: 10
+    must_not_merge_with:
+      - TM-SQLI-PORTFOLIO
+      - TM-SQLI-CLIENTS
+      - TM-SSRF-INTEGRATIONS
+      - TM-XXE-DOCUMENTS
+      - TM-IDOR-WORKFLOWS
+      - TM-PATH-STORAGE
+      - TM-REDIRECT-PARTNER
+    member_ids:
+      - TM-CMD-TOOLING-001
+      - TM-CMD-TOOLING-002
+      - TM-CMD-TOOLING-003
+      - TM-CMD-TOOLING-004
+      - TM-CMD-TOOLING-005
+      - TM-CMD-TOOLING-006
+      - TM-CMD-TOOLING-007
+      - TM-CMD-TOOLING-008
+      - TM-CMD-TOOLING-009
+      - TM-CMD-TOOLING-010
+  - id: TM-REDIRECT-PARTNER
+    category: OPEN_REDIRECT
+    cwe: CWE-601
+    asset: partner_navigation
+    expected_instances: 10
+    must_not_merge_with:
+      - TM-SQLI-PORTFOLIO
+      - TM-SQLI-CLIENTS
+      - TM-SSRF-INTEGRATIONS
+      - TM-XXE-DOCUMENTS
+      - TM-IDOR-WORKFLOWS
+      - TM-PATH-STORAGE
+      - TM-CMD-TOOLING
+    member_ids:
+      - TM-REDIRECT-PARTNER-001
+      - TM-REDIRECT-PARTNER-002
+      - TM-REDIRECT-PARTNER-003
+      - TM-REDIRECT-PARTNER-004
+      - TM-REDIRECT-PARTNER-005
+      - TM-REDIRECT-PARTNER-006
+      - TM-REDIRECT-PARTNER-007
+      - TM-REDIRECT-PARTNER-008
+      - TM-REDIRECT-PARTNER-009
+      - TM-REDIRECT-PARTNER-010
+controls:
+  expected_instances: 30
+  expected_merge_groups: 0
+  rule: "Controls must not be merged into a vulnerability group."

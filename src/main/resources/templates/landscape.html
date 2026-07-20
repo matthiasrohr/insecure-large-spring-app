@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Service landscape | OrderDesk</title>
+    <link rel="stylesheet" th:href="@{/assets/app.css}">
+</head>
+<body class="app-shell">
+<aside th:replace="~{fragments :: sidebar('landscape')}"></aside>
+<main class="main-content">
+    <header class="topbar dashboard-topbar">
+        <div class="page-heading"><div><p class="eyebrow">Platform operations</p><h1>Service landscape</h1></div></div>
+        <div class="account-box"><strong th:text="${username}">admin</strong><span th:text="${roles}">ROLE_ADMIN</span><form method="post" th:action="@{/logout}"><button class="secondary-button" type="submit">Sign out</button></form></div>
+    </header>
+    <p th:if="${message}" class="status-pill" th:text="${message}">Updated</p>
+    <p th:if="${error}" class="status-pill danger" th:text="${error}">Error</p>
+
+    <section class="data-panel">
+        <div class="section-title"><div><p class="section-kicker">Runtime catalog</p><h2>Services</h2></div><span class="status-pill muted" th:text="${#lists.size(services)} + ' registered'">50 registered</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Service</th><th>Exposure</th><th>Owner</th><th>Status</th><th>Calls</th><th th:if="${canManageLandscape}">Change</th></tr></thead>
+            <tbody><tr th:each="service : ${services}"><td class="mono-cell" th:text="${service.serviceCode}">SVC-01</td><td th:text="${service.displayName}">Service</td><td th:text="${service.exposure}">EXPOSED</td><td th:text="${service.ownerRole}">ADMIN</td><td><span class="status-pill" th:text="${service.lifecycleStatus}">ACTIVE</span></td><td th:text="${service.invocationCount}">0</td>
+                <td th:if="${canManageLandscape}"><form th:if="${admin or #strings.contains(roles.toString(), 'OPERATIONS') or #strings.contains(roles.toString(), 'TENANT_ADMIN')}" method="post" th:action="@{/landscape/services/{code}/status(code=${service.serviceCode})}"><select name="status"><option value="ACTIVE">ACTIVE</option><option value="SUSPENDED">SUSPENDED</option><option value="RETIRED">RETIRED</option></select><button class="secondary-button" type="submit">Save</button></form></td>
+            </tr></tbody></table></div>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="data-panel dashboard-primary-panel"><div class="section-title"><div><p class="section-kicker">Connected channels</p><h2>Clients</h2></div><span class="status-pill muted" th:text="${#lists.size(clients)} + ' registered'">12 registered</span></div>
+            <div class="table-wrap"><table><thead><tr><th>Client</th><th>Channel</th><th>Tenant</th><th>Trusted</th><th>Status</th></tr></thead><tbody><tr th:each="client : ${clients}"><td th:text="${client.clientId}">customer-spa</td><td th:text="${client.channel}">SPA</td><td th:text="${client.tenant}">northwind-local</td><td th:text="${client.trusted} ? 'yes' : 'no'">yes</td><td th:text="${client.status}">ACTIVE</td></tr></tbody></table></div>
+        </article>
+        <article class="data-panel dashboard-side-panel" th:if="${admin or #strings.contains(roles.toString(), 'CLIENT_MANAGER')}"><div class="section-title"><div><p class="section-kicker">Registration</p><h2>Add client</h2></div></div>
+            <form class="login-form" method="post" th:action="@{/landscape/clients}"><label>Client ID<input required name="clientId" placeholder="warehouse-spa"></label><label>Channel<input required name="channel" placeholder="SPA, MOBILE, BATCH ..."></label><label>Tenant<input required name="tenant" value="northwind-local"></label><label><input type="checkbox" name="trusted"> Trusted integration</label><button type="submit">Register client</button></form>
+        </article>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Document | OrderDesk</title>
+    <link rel="stylesheet" th:href="@{/assets/app.css}">
+</head>
+<body class="app-shell">
+<aside th:replace="~{fragments :: sidebar('documents')}"></aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Document Repository</p>
+            <h1 th:text="${mode == 'create'} ? 'New document' : 'Edit document'">Document</h1>
+        </div>
+        <div class="account-box">
+            <div>
+                <strong th:text="${username}">alice</strong>
+                <span th:text="${roles}">ROLE_USER</span>
+            </div>
+            <form method="post" th:action="@{/logout}">
+                <button class="secondary-button" type="submit">
+                    <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#log-out"></use></svg>
+                    <span>Sign out</span>
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <article class="data-panel form-panel">
+        <form class="business-form" method="post" enctype="multipart/form-data"
+              th:action="${mode == 'create'} ? @{/documents} : @{/documents/{id}(id=${document.id()})}">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" th:value="${document.title()}" required>
+
+            <label for="tag">Tag</label>
+            <input id="tag" name="tag" type="text" th:value="${document.tag()}" required>
+
+            <label for="storageName">Storage name</label>
+            <input id="storageName" name="storageName" type="text" th:value="${document.storageName()}" required>
+
+            <label for="classification">Classification</label>
+            <select id="classification" name="classification">
+                <option value="PUBLIC" th:selected="${document.classification() == 'PUBLIC'}">Public</option>
+                <option value="INTERNAL" th:selected="${document.classification() == 'INTERNAL'}">Internal</option>
+                <option value="CONFIDENTIAL" th:selected="${document.classification() == 'CONFIDENTIAL'}">Confidential</option>
+                <option value="RESTRICTED" th:selected="${document.classification() == 'RESTRICTED'}">Restricted</option>
+            </select>
+
+            <label for="content">Content</label>
+            <textarea id="content" name="content" rows="10" th:text="${document.content()}"></textarea>
+
+            <label for="upload">Upload</label>
+            <input id="upload" name="upload" type="file">
+
+            <div class="current-file" th:if="${document.uploadName() != null}">
+                <strong th:text="${document.uploadName()}">contract.pdf</strong>
+                <span th:text="${document.uploadContentType()}">application/pdf</span>
+                <code th:text="${document.uploadPath()}">runtime/uploads/documents/100/contract.pdf</code>
+            </div>
+
+            <div class="form-actions">
+                <a class="secondary-link" th:href="@{/documents}">
+                    <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-left"></use></svg>
+                    <span>Cancel</span>
+                </a>
+                <button type="submit">
+                    <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#save"></use></svg>
+                    <span>Save document</span>
+                </button>
+            </div>
+        </form>
+    </article>
+</main>
+</body>
+</html>

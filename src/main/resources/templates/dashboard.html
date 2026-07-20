@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | OrderDesk</title>
+    <link rel="stylesheet" th:href="@{/assets/app.css}">
+</head>
+<body class="app-shell">
+<aside th:replace="~{fragments :: sidebar('dashboard')}"></aside>
+
+<main class="main-content">
+    <header class="topbar dashboard-topbar">
+        <div class="page-heading">
+            <span class="page-icon">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#layout-dashboard"></use></svg>
+            </span>
+            <div>
+                <p class="eyebrow">Order Operations</p>
+                <h1>Dashboard</h1>
+            </div>
+        </div>
+        <div class="account-box">
+            <span class="account-avatar">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#user"></use></svg>
+            </span>
+            <div>
+                <strong th:text="${username}">alice</strong>
+                <span th:text="${roles}">ROLE_USER</span>
+            </div>
+            <form method="post" th:action="@{/logout}">
+                <button class="secondary-button" type="submit">
+                    <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#log-out"></use></svg>
+                    <span>Sign out</span>
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <section class="metrics-grid" aria-label="Summary">
+        <article class="metric-card">
+            <div>
+                <span>Users</span>
+                <strong th:text="${userCount}">0</strong>
+                <p>Directory profiles</p>
+            </div>
+            <span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#user"></use></svg></span>
+        </article>
+        <article class="metric-card">
+            <div>
+                <span>Orders</span>
+                <strong th:text="${orderCount}">0</strong>
+                <p th:text="${admin} ? 'All operational records' : 'Assigned to this account'">Assigned to this account</p>
+            </div>
+            <span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#clipboard-list"></use></svg></span>
+        </article>
+        <article class="metric-card">
+            <div>
+                <span>Documents</span>
+                <strong th:text="${documentCount}">0</strong>
+                <p>Repository records</p>
+            </div>
+            <span class="metric-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#file-text"></use></svg></span>
+        </article>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="data-panel dashboard-primary-panel">
+            <div class="section-title">
+                <div>
+                    <p class="section-kicker">Fulfillment</p>
+                    <h2 th:text="${admin} ? 'All orders' : 'My orders'">Orders</h2>
+                </div>
+                <a class="secondary-link" th:href="@{/orders}">
+                    <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#clipboard-list"></use></svg>
+                    <span>Manage orders</span>
+                </a>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Owner</th>
+                        <th>Item</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th>Region</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="order : ${orders}">
+                        <td class="mono-cell" th:text="'#' + ${order.id()}">#100</td>
+                        <td><span class="owner-chip" th:text="${order.owner()}">alice</span></td>
+                        <td>
+                            <a class="inline-link" th:href="@{/orders/{id}(id=${order.id()})}" th:text="${order.itemName()}">Laptop</a>
+                        </td>
+                        <td>
+                            <span class="status-pill"
+                                  th:classappend="${order.status() == 'PENDING'} ? ' warning' : (${order.status() == 'CANCELLED'} ? ' danger' : '')"
+                                  th:text="${order.status()}">PAID</span>
+                        </td>
+                        <td class="amount-cell" th:text="${order.totalAmount()}">229.00</td>
+                        <td><span class="region-chip" th:text="${order.region()}">eu-central</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="data-panel dashboard-side-panel">
+            <div class="section-title">
+                <div>
+                    <p class="section-kicker">Repository</p>
+                    <h2 th:text="${admin} ? 'All documents' : 'My documents'">Documents</h2>
+                </div>
+                <a class="secondary-link" th:href="@{/documents}">
+                    <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#file-text"></use></svg>
+                    <span>Open</span>
+                </a>
+            </div>
+            <div class="record-list">
+                <div class="record-row" th:each="document : ${documents}">
+                    <span class="record-icon">
+                        <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#file-text"></use></svg>
+                    </span>
+                    <div>
+                        <strong th:text="${document.title()}">Roadmap Draft</strong>
+                        <span>
+                            <span th:text="'#' + ${document.id()}">#100</span>
+                            <span th:text="${document.owner()}">alice</span>
+                            <span th:text="${document.storageName()}">roadmap.txt</span>
+                        </span>
+                    </div>
+                    <span class="status-pill muted" th:text="${document.classification()}">INTERNAL</span>
+                </div>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>

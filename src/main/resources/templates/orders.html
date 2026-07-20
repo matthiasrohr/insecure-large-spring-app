@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Orders | OrderDesk</title>
+    <link rel="stylesheet" th:href="@{/assets/app.css}">
+</head>
+<body class="app-shell">
+<aside th:replace="~{fragments :: sidebar('orders')}"></aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Order Management</p>
+            <h1>Orders</h1>
+        </div>
+        <div class="account-box">
+            <div>
+                <strong th:text="${username}">alice</strong>
+                <span th:text="${roles}">ROLE_USER</span>
+            </div>
+            <a class="secondary-link" th:href="@{/orders/new}">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#plus"></use></svg>
+                <span>New order</span>
+            </a>
+            <form method="post" th:action="@{/logout}">
+                <button class="secondary-button" type="submit">
+                    <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#log-out"></use></svg>
+                    <span>Sign out</span>
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <article class="data-panel">
+        <div class="section-title">
+            <h2 th:text="${admin} ? 'All orders' : 'My orders'">Orders</h2>
+            <span th:text="${#lists.size(orders)} + ' records'">0 records</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Owner</th>
+                    <th>Item</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th>Region</th>
+                    <th>Attachment</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="order : ${orders}">
+                    <td th:text="${order.id()}">1</td>
+                    <td th:text="${order.owner()}">alice</td>
+                    <td><a class="inline-link" th:href="@{/orders/{id}(id=${order.id()})}" th:text="${order.itemName()}">Laptop</a></td>
+                    <td><span class="status-pill" th:text="${order.status()}">PAID</span></td>
+                    <td th:text="${order.totalAmount()}">229.00</td>
+                    <td th:text="${order.region()}">eu-central</td>
+                    <td th:text="${order.attachmentName() ?: '-'}">-</td>
+                    <td class="actions-cell">
+                        <a class="table-action icon-button" th:href="@{/orders/{id}/edit(id=${order.id()})}" aria-label="Edit order" title="Edit">
+                            <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#pencil"></use></svg>
+                            <span class="label">Edit</span>
+                        </a>
+                        <form method="post" th:action="@{/orders/{id}/delete(id=${order.id()})}">
+                            <button class="danger-button icon-button" type="submit" aria-label="Delete order" title="Delete">
+                                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#trash"></use></svg>
+                                <span class="label">Delete</span>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </article>
+</main>
+</body>
+</html>
